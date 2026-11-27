@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Создание интернет-магазинов E-commerce">
+  <title>Создание интернет-магазинов E-commerce</title>
+  <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 12.5h21l-1.7-6H7.2l-1.7 6Z"/>
+    <path d="M7 12.5V25a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V12.5"/>
+    <path d="M5.5 12.5c0 1.65 1.2 3 2.75 3S11 14.15 11 12.5c0 1.65 1.2 3 2.75 3s2.25-1.35 2.25-3c0 1.65.7 3 2.25 3S21 14.15 21 12.5c0 1.65 1.2 3 2.75 3s2.75-1.35 2.75-3"/>
+    <path d="M12 27v-7h8v7"/>
+  </g>
+</svg>

@@ -1,0 +1,896 @@
+/* ============================================================================
+   НОВЫЕ СТИЛИ — страницы «Обучение» (раздел education.html
+   и детальный материал education-page.html)
+
+   В этом файле ТОЛЬКО новые классы. Существующие стили из style.min.css
+   (header, left-menu, _tabs, _tabs-itms, _tabs-block, _btn, ul-itms,
+   notification-info, home, dropdown, search, _title) не переопределяются,
+   а используются как есть.
+
+   Все классы ниже — новые, с префиксом study- / study__,
+   чтобы не конфликтовать с текущими.
+   ============================================================================ */
+
+/* ---------------------------------------------------------------------------
+   1. ОБЩАЯ СЕТКА РАЗДЕЛА (вкладка «Услуги»)
+   --------------------------------------------------------------------------- */
+
+/* верхний блок: пояснение слева + жёлтая карточка справа
+   (сама раскладка берётся у существующего .home — здесь только отступ снизу) */
+.study__top {
+  padding-bottom: var(--20px);
+}
+
+.study__top .home__txt {
+  color: #5c6772;
+  line-height: 1.35;
+}
+
+/* ---------------------------------------------------------------------------
+   2. ПЛИТКИ УСЛУГ (вкладка «Услуги»)
+   --------------------------------------------------------------------------- */
+
+/* сетка 4 плитки в ряд, как в макете (253px карточка + 27px промежуток при 1440) */
+.study__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 38px 27px;
+  padding-top: var(--20px);
+}
+
+@media (max-width: 1200px) {
+  .study__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .study__grid {
+    gap: 24px 16px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* плитка: серая плашка с иконкой + подпись под ней */
+.study__card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #192b3f;
+  cursor: pointer;
+}
+
+.study__card:hover .study__name {
+  text-decoration: underline;
+}
+
+/* серая плашка 253×189, иконка по центру */
+.study__cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 253 / 189;
+  background: #f5f7f9;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.study__card:hover .study__cover {
+  background: #eef1f6;
+}
+
+/* иконка: SVG-файл используется как маска, чтобы покрасить её в жёлтый
+   (сами файлы рисуют stroke="currentColor" и внутри <img> не красятся) */
+.study__ico {
+  width: min(28%, 70px);
+  aspect-ratio: 1 / 1;
+  background-color: #efcd4b;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* маски под каждую услугу — файлы уже лежат в img/service-icons */
+.study__ico._redesign {
+  -webkit-mask-image: url(../img/service-icons/website-redesign.svg);
+  mask-image: url(../img/service-icons/website-redesign.svg);
+}
+
+.study__ico._rewrite {
+  -webkit-mask-image: url(../img/service-icons/website-rewrite.svg);
+  mask-image: url(../img/service-icons/website-rewrite.svg);
+}
+
+.study__ico._landing {
+  -webkit-mask-image: url(../img/service-icons/landing-page.svg);
+  mask-image: url(../img/service-icons/landing-page.svg);
+}
+
+.study__ico._gtm {
+  -webkit-mask-image: url(../img/service-icons/go-to-market.svg);
+  mask-image: url(../img/service-icons/go-to-market.svg);
+}
+
+.study__ico._analytics {
+  -webkit-mask-image: url(../img/service-icons/analytics-dashboard.svg);
+  mask-image: url(../img/service-icons/analytics-dashboard.svg);
+}
+
+.study__ico._loyalty {
+  -webkit-mask-image: url(../img/service-icons/loyalty-system.svg);
+  mask-image: url(../img/service-icons/loyalty-system.svg);
+}
+
+.study__ico._seo {
+  -webkit-mask-image: url(../img/service-icons/seo-geo.svg);
+  mask-image: url(../img/service-icons/seo-geo.svg);
+}
+
+.study__ico._ecommerce {
+  -webkit-mask-image: url(../img/service-icons/ecommerce.svg);
+  mask-image: url(../img/service-icons/ecommerce.svg);
+}
+
+.study__ico._context {
+  -webkit-mask-image: url(../img/service-icons/contextual-ads.svg);
+  mask-image: url(../img/service-icons/contextual-ads.svg);
+}
+
+/* подпись плитки — по левому краю, как в макете */
+.study__name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #2e3744;
+}
+
+/* ---------------------------------------------------------------------------
+   3. ПАНЕЛЬ ФИЛЬТРОВ (вкладка «Презентации»)
+   --------------------------------------------------------------------------- */
+
+.study__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+  padding: 11px 18px;
+  margin-top: var(--20px);
+  background: #eff2fc;
+  border-radius: var(--8px);
+}
+
+/* белая «пилюля» фильтра: растягивается на свою долю ширины панели;
+   базис 140px — от десктопа до мобильного брейкпоинта 4 поля помещаются
+   в один ряд и растягиваются на всю ширину, на мобильных — друг на друга
+   на 100% ширины (см. media ниже) */
+.study__pill {
+  position: relative;
+  flex: 1 1 140px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+/* «пилюля» поиска — та же геометрия, тоже растягивается */
+.study__pill._search {
+  flex: 1 1 140px;
+}
+
+.study__search {
+  display: flex;
+  align-items: center;
+  gap: var(--8px);
+  padding: 0 12px;
+  width: 100%;
+  min-height: 40px;
+}
+
+.study__search img {
+  width: var(--20px);
+  opacity: 0.45;
+}
+
+.study__search input {
+  width: 100%;
+  background: transparent;
+  font-size: var(--16px);
+  color: #192b3f;
+}
+
+.study__search input::placeholder {
+  color: #757b84;
+  font-size: var(--16px);
+}
+
+/* селект внутри панели фильтров: используем .dropdown из style.min.css,
+   только растягиваем на всю «пилюлю» и убираем серый фон */
+.study__filters .dropdown {
+  width: 100%;
+  background: transparent;
+}
+
+.study__filters .dropdown__current {
+  min-height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  border-radius: 8px;
+  color: #192b3f;
+  font-size: var(--16px);
+}
+
+.study__filters .dropdown__current._empty {
+  color: #757b84;
+}
+
+.study__filters .dropdown__current svg {
+  width: 12px;
+  opacity: 1;
+  transition: transform 0.2s ease;
+}
+
+.study__filters .dropdown._open .dropdown__current svg {
+  transform: rotate(180deg);
+}
+
+.study__filters .dropdown__list {
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(25, 43, 63, 0.14);
+  margin-top: 4px;
+  max-height: 260px;
+  overflow: auto;
+}
+
+/* мобильная версия: каждое поле фильтра на всю ширину, друг под другом */
+@media (max-width: 700px) {
+  .study__filters {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .study__pill,
+  .study__pill._search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+}
+
+/* пустой результат фильтра */
+.study__empty {
+  padding: 34px 12px;
+  text-align: center;
+  color: #757b84;
+  font-size: var(--16px);
+}
+
+/* ---------------------------------------------------------------------------
+   4. ТАБЛИЦА МАТЕРИАЛОВ (вкладка «Презентации»)
+   --------------------------------------------------------------------------- */
+
+.study__table {
+  width: 100%;
+  overflow: auto;
+  margin-top: var(--12px);
+}
+
+.study__table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* колонки: Название / Ниша / Услуга / Касдев / Дата загрузки / Версия.
+   minmax(0, …fr): обычный fr имеет минимум auto (по содержимому), и если
+   в одной строке ячейка длиннее своей доли, трек раздувается, все колонки
+   этой строки сдвигаются — таблица «гуляет лесенкой». minmax(0, …) держит
+   каждую колонку ровно на своей доле, и вертикальные линии совпадают
+   во всех строках. */
+.study__table tbody tr {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.35fr) minmax(0, 1.05fr) minmax(0, 1.1fr)
+    minmax(0, 1.05fr) minmax(0, 0.95fr) minmax(0, 0.85fr);
+  align-items: center;
+  border-bottom: 1px solid rgba(103, 116, 142, 0.24);
+}
+
+.study__table tbody tr td {
+  padding: 14px max(0.9vw, 12px);
+  border-left: 1px solid rgba(103, 116, 142, 0.16);
+  border-bottom: none;
+  font-size: 14px;
+  line-height: 1.35;
+  /* глобальный style.min.css задаёт table td { white-space: nowrap } —
+     в ячейках данных переносим текст, не влезающий в строку */
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.study__table tbody tr td:first-child {
+  border-left: none;
+  font-weight: 600;
+}
+
+/* шапка таблицы */
+.study__table tbody tr:first-child td {
+  border-left: none;
+  font-weight: 600;
+  color: #3b4151;
+  white-space: nowrap;
+}
+
+.study__table tbody tr:not(:first-child):hover {
+  background: #f7f8ff;
+}
+
+/* ссылки внутри таблицы: имя открывает материал, версия — скачивание */
+.study__table a {
+  color: #192b3f;
+}
+
+.study__table a.study__row-link:hover {
+  text-decoration: underline;
+}
+
+.study__table a.study__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #2a76ea;
+  text-decoration: underline;
+}
+
+.study__table a.study__download svg {
+  width: 14px;
+  opacity: 1;
+  color: #2a76ea;
+}
+
+@media (max-width: 1200px) {
+  .study__table table {
+    width: 900px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   5. ДЕТАЛЬНАЯ СТРАНИЦА МАТЕРИАЛА
+   --------------------------------------------------------------------------- */
+
+/* сетка: контент слева + панель справа.
+   В макете панель занимает ровно 342px от правого края экрана, то есть
+   перекрывает padding страницы (32px). Поэтому трек = 310px, а сама панель
+   выезжает вправо отрицательным margin (см. .study-panel). */
+.study-detail {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  align-items: start;
+  gap: 43px;
+}
+
+@media (max-width: 1100px) {
+  .study-detail {
+    gap: 24px;
+    grid-template-columns: 1fr 260px;
+  }
+}
+
+@media (max-width: 900px) {
+  .study-detail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- левая колонка ------------------------------------------------------- */
+
+.study-detail__main {
+  padding-top: max(24px, 1.6vw);
+  padding-bottom: 40px;
+  min-width: 0;
+}
+
+/* хлебные крошки «Все услуги / Контекстная реклама» — под заголовком, как в макете */
+.study-crumbs {
+  font-size: 14px;
+  color: #8b939f;
+  margin-bottom: var(--16px);
+}
+
+.study-crumbs a {
+  color: #8b939f;
+}
+
+.study-crumbs a:hover {
+  color: #2a76ea;
+}
+
+.study-crumbs span {
+  margin: 0 6px;
+}
+
+.study-detail__title {
+  font-size: max(24px, 1.6vw);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--16px);
+}
+
+.study-detail__lead {
+  color: #3b4151;
+  line-height: 1.5;
+  margin-bottom: var(--16px);
+}
+
+/* двухколоночный список «вопрос → пояснение» (пунктирный маркер) */
+.study-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px var(--16px);
+  margin: var(--12px) 0 var(--8px);
+}
+
+@media (max-width: 700px) {
+  .study-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.study-list p {
+  position: relative;
+  padding-left: var(--18px);
+  line-height: 1.4;
+  color: #3b4151;
+}
+
+/* тот же жёлтый треугольник, что у .documentation__info */
+.study-list p::before {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  content: "";
+  background-image: url(../img/Polygon.svg);
+  width: var(--12px);
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* смысловые разделы контента (на них ведут якоря) */
+.study-section {
+  scroll-margin-top: 20px;
+}
+
+.study-section__title {
+  font-size: max(19px, 1.3vw);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: var(--20px) 0 var(--8px);
+}
+
+.study-section__text {
+  color: #3b4151;
+  line-height: 1.5;
+  margin-bottom: var(--8px);
+}
+
+/* нумерованный список шагов решения */
+.study-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--12px);
+  margin-top: var(--12px);
+}
+
+.study-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  line-height: 1.45;
+  color: #3b4151;
+}
+
+.study-steps li b {
+  font-weight: 600;
+  color: #192b3f;
+}
+
+.study-steps__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fdf7d3;
+  color: #8a6d05;
+  font-size: 13px;
+  font-weight: 600;
+  flex: 0 0 26px;
+}
+
+/* ---------------------------------------------------------------------------
+   6. ГРАФИК ВИЗИТОВ
+   --------------------------------------------------------------------------- */
+
+.study-chart {
+  padding: var(--16px) 0 var(--8px);
+  margin: var(--8px) 0 var(--16px);
+}
+
+/* шапка графика: «Визиты 6/6» слева, «Скрыть гр.» справа */
+.study-chart__head {
+  display: flex;
+  align-items: center;
+  gap: var(--12px);
+  margin-bottom: var(--12px);
+}
+
+.study-chart__title {
+  font-size: var(--16px);
+  font-weight: 600;
+}
+
+/* индикатор «6/6» рядом с названием */
+.study-chart__badge {
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: rgba(25, 43, 63, 0.06);
+  color: #5c6772;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.study-chart__toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #757b84;
+  cursor: pointer;
+  background: none;
+}
+
+.study-chart__toggle:hover {
+  color: #192b3f;
+}
+
+.study-chart__toggle svg {
+  width: 12px;
+  opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+
+.study-chart._collapsed .study-chart__toggle svg {
+  transform: rotate(180deg);
+}
+
+/* тело графика скрывается кнопкой «Скрыть гр.» */
+.study-chart__body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.study-chart._collapsed .study-chart__body {
+  display: none;
+}
+
+/* сам график — инлайновый SVG, чтобы не тянуть Chart.js */
+.study-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #2b3440;
+}
+
+/* подсказка-карточка: лежит поверх графика у последней точки (как в макете),
+   не перекрывая ось Y и подписи месяцев */
+.study-chart__tip {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 0;
+  width: 216px;
+  padding: 10px 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(25, 43, 63, 0.16);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #192b3f;
+  pointer-events: none;
+}
+
+.study-chart__plot {
+  position: relative;
+  padding-top: 74px;
+}
+
+/* на узких экранах подсказка не должна перекрывать весь график */
+@media (max-width: 700px) {
+  .study-chart__plot {
+    padding-top: 92px;
+  }
+
+  .study-chart__tip {
+    width: auto;
+    left: 0;
+    right: 0;
+  }
+}
+
+.study-chart__tip b {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.study-chart__tip ._muted {
+  color: #757b84;
+}
+
+.study-chart__tip ._dot::before {
+  content: "•";
+  margin-right: 5px;
+  color: #8b939f;
+}
+
+/* легенда под графиком */
+.study-chart__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--8px);
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #3b4151;
+  padding-top: 4px;
+}
+
+.study-chart__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f6cc2f;
+  box-shadow: inset 0 0 0 1px rgba(25, 43, 63, 0.16);
+}
+
+/* ---------------------------------------------------------------------------
+   7. ПРАВАЯ ПАНЕЛЬ: якорная навигация + материалы
+   --------------------------------------------------------------------------- */
+
+.study-panel {
+  background: #f6f7f9;
+  /* панель уходит вплотную к правому краю, как в макете:
+     трек 310px + выезд на padding страницы (2.2vw ≈ 32px) = 342px */
+  margin-right: calc(-1 * max(32px, 2.2vw));
+  padding: 26px 24px 40px 18px;
+  min-height: calc(100vh - 64px);
+}
+
+@media (max-width: 998px) {
+  .study-panel {
+    margin-right: calc(-1 * 15px);
+  }
+}
+
+@media (max-width: 900px) {
+  .study-panel {
+    background: transparent;
+    margin-right: 0;
+    padding: 0 0 var(--20px);
+    min-height: 0;
+  }
+}
+
+.study-panel__title {
+  font-weight: 600;
+  margin-bottom: var(--12px);
+  font-size: 20px;
+}
+
+.study-panel__title:not(:first-child) {
+  margin-top: var(--20px);
+}
+
+/* якорные ссылки: жёлтый треугольник + текст */
+.study-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.study-nav a {
+  position: relative;
+  display: block;
+  padding: 5px 0 5px var(--18px);
+  font-size: var(--16px);
+  line-height: 1.3;
+  color: #192b3f;
+  transition: color 0.2s ease;
+}
+
+.study-nav a::before {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  content: "";
+  background-image: url(../img/Polygon.svg);
+  width: var(--12px);
+  aspect-ratio: 1 / 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.study-nav a:hover {
+  color: #8a6d05;
+}
+
+.study-nav a:hover::before,
+.study-nav a._active::before {
+  opacity: 1;
+}
+
+.study-nav a._active {
+  color: #8a6d05;
+}
+
+/* элементы «Материалы» */
+.study-materials {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.study-mat {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  /* обводка строки материала */
+  padding: 2px 0;
+  border: 1px solid rgba(103, 116, 142, 0.28);
+  border-radius: 6px;
+}
+
+/* кнопка «материал» — вся строка кликабельна и качает файл */
+.study-mat__link {
+  display: contents;
+  color: #192b3f;
+  cursor: pointer;
+}
+
+.study-mat__ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f8f3e7;
+  color: #c79a12;
+  transition: background-color 0.2s ease;
+}
+
+.study-mat:hover .study-mat__ico {
+  background: #f6eccf;
+}
+
+.study-mat__ico svg {
+  width: 20px;
+  opacity: 1;
+}
+
+.study-mat__info p {
+  font-size: var(--16px);
+  line-height: 1.25;
+  color: #192b3f;
+}
+
+.study-mat:hover .study-mat__info p {
+  text-decoration: underline;
+}
+
+.study-mat__info span {
+  font-size: 12px;
+  color: #757b84;
+}
+
+/* «три точки» справа от материала */
+.study-mat .dropdown {
+  position: static;
+  width: max-content;
+  background: transparent;
+}
+
+.study-mat .dropdown__current {
+  padding: 4px 6px;
+  background: transparent;
+}
+
+.study-mat .dropdown__current svg {
+  width: 14px;
+}
+
+.study-mat .dropdown__list {
+  left: auto;
+  right: 0;
+  min-width: 160px;
+}
+
+.study-mat .dropdown__item {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+.study-mat .dropdown__item a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #192b3f;
+}
+
+.study-mat .dropdown__item a svg {
+  width: 14px;
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------------------------
+   8. КНОПКА «ПРОЙТИ ТЕСТИРОВАНИЕ» внизу детальной страницы
+   --------------------------------------------------------------------------- */
+
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--12px);
+  padding-top: var(--20px);
+}
+
+.study-actions ._btn {
+  padding: var(--8px) max(30px, 2vw);
+}
+
+/* ссылка «вернуться к материалам» */
+.study-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #2a76ea;
+  text-decoration: underline;
+}
+
+.study-back svg {
+  width: 11px;
+  opacity: 1;
+  color: #2a76ea;
+  transform: rotate(90deg);
+}
+
+/* ---------------------------------------------------------------------------
+   9. ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ О СКАЧИВАНИИ
+   --------------------------------------------------------------------------- */
+
+.study-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  padding: 12px 20px;
+  border-radius: var(--8px);
+  background: #3b4151;
+  color: #fff;
+  font-size: 14px;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.study-toast._show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

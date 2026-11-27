@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Контекстная реклама">
+  <title>Контекстная реклама</title>
+  <g stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="14.5" cy="14.5" r="9.5"/>
+    <circle cx="14.5" cy="14.5" r="5.25"/>
+    <circle cx="14.5" cy="14.5" r="1.25"/>
+    <path d="m20.5 20.5 2 7 2-3 3-2-7-2Z"/>
+  </g>
+</svg>

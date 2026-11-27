@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>База материалов — ЦКР</title>
+  <link rel="stylesheet" href="css/style.min.css">
+  <link rel="stylesheet" href="css/custom.css">
+  <link rel="stylesheet" href="css/manager.css">
+</head>
+<body class="manager-files-body">
+  <div class="big-wrapper">
+    <div class="left-menu-wp">
+      <aside class="left-menu">
+        <button class="left-menu__close" type="button" aria-label="Закрыть меню">×</button>
+        <div class="left-menu__top">
+          <span class="manager-nav-label">АВ</span>
+          <div class="left-menu__logo"><img src="img/Sidebar/image 57.png" alt="ЦКР"></div>
+          <span></span>
+        </div>
+        <div class="header__info">
+          <div><span>Комиссии за ноябрь</span><p>84 500 ₽</p></div>
+          <div><span>Активные клиенты</span><p>18 клиентов</p></div>
+        </div>
+        <div class="left-menu__user">
+          <img src="img/Sidebar/bg.png" alt="" class="left-menu__ava">
+          <div class="left-menu__center"><span>Алексей Валерьевич</span><p>Менеджер по продажам</p></div>
+          <span class="left-menu__arr">⌄</span>
+        </div>
+        <nav class="left-menu__links" aria-label="Основная навигация">
+          <a href="index.html"><span class="manager-nav-label">Г</span>Главная</a>
+          <a href="crm.html"><span class="manager-nav-label">CRM</span>Клиенты и сделки</a>
+          <a href="files.html" class="_active"><span class="manager-nav-label">↓</span>База материалов</a>
+          <a href="plan-fact.html"><span class="manager-nav-label">П</span>План/факт</a>
+          <a href="stats.html"><span class="manager-nav-label">%</span>Статистика</a>
+          <a href="check.html"><span class="manager-nav-label">₽</span>Счета</a>
+          <a href="education.html"><span class="manager-nav-label">У</span>Обучение</a>
+        </nav>
+        <div class="left-menu__title">Прочее</div>
+        <nav class="left-menu__links _mb" aria-label="Дополнительная навигация">
+          <a href="cases.html"><span class="manager-nav-label">К</span>Кейсы</a>
+          <a href="news.html"><span class="manager-nav-label">Н</span>Новости</a>
+          <a href="faq.html"><span class="manager-nav-label">?</span>Ответы на вопросы</a>
+        </nav>
+        <div class="left-menu__bottom">
+          <span>Ваш руководитель отдела</span>
+          <h3>Арина Петрова</h3>
+          <a href="mailto:manager@ckr.com">manager@ckr.com</a>
+          <p>По будням с 9:00 до 18:00 МСК</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrapper">
+      <header class="header">
+        <div class="header__title _title _title-p">База материалов</div>
+        <div class="header__info">
+          <div><span>Комиссии за ноябрь</span><p>84 500 ₽</p></div>
+          <div><span>Активные клиенты</span><p>18 клиентов</p></div>
+        </div>
+        <a href="crm.html" class="header__btn _btn">Открыть CRM</a>
+        <div class="header__links">
+          <a href="faq.html" aria-label="Помощь"><span class="manager-nav-label">?</span></a>
+          <div class="header__burger"><img src="img/br.svg" alt="Меню"></div>
+        </div>
+      </header>
+
+      <main class="page _no-p">
+        <div class="manager-page">
+          <section class="manager-hero">
+            <div>
+              <span class="manager-eyebrow">Центр знаний отдела продаж</span>
+              <h1>Материалы для уверенных продаж</h1>
+              <p>Презентации, скрипты и чек-листы собраны в одном месте. Материалы доступны только для скачивания — актуальную версию поддерживает руководитель отдела.</p>
+            </div>
+          </section>
+
+          <div class="manager-toolbar">
+            <label class="manager-search">
+              <span class="visually-hidden">Поиск материалов</span>
+              <input id="file-search" type="search" placeholder="Найти презентацию, скрипт или нишу…" autocomplete="off">
+            </label>
+            <div class="manager-type-select" id="file-type" data-value="all">
+              <button class="manager-select-button" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span data-select-label>Выбрать тип</span>
+                <span class="manager-select-arrow" aria-hidden="true"></span>
+              </button>
+              <div class="manager-select-menu" role="listbox" aria-label="Тип материала" hidden>
+                <button type="button" role="option" aria-selected="true" data-value="all">Все типы</button>
+                <button type="button" role="option" aria-selected="false" data-value="presentation">Презентации</button>
+                <button type="button" role="option" aria-selected="false" data-value="script">Скрипты продаж</button>
+                <button type="button" role="option" aria-selected="false" data-value="checklist">Чек-листы</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="manager-filter-row" aria-label="Фильтр по категории">
+            <button class="manager-chip _active" type="button" data-category="all">Все материалы</button>
+            <button class="manager-chip" type="button" data-category="service">Услуги</button>
+            <button class="manager-chip" type="button" data-category="retail">Ритейл</button>
+            <button class="manager-chip" type="button" data-category="construction">Строительство</button>
+            <button class="manager-chip" type="button" data-category="education">Образование</button>
+            <button class="manager-chip" type="button" data-category="medicine">Медицина</button>
+          </div>
+
+          <div class="manager-section-head">
+            <div>
+              <h2>Доступные файлы</h2>
+              <span id="file-count">6 материалов</span>
+            </div>
+            <div class="manager-view-switch" role="group" aria-label="Вид материалов">
+              <button class="manager-view-button _active" type="button" data-view="grid" aria-label="Показать сеткой" aria-pressed="true"><span class="view-icon-grid" aria-hidden="true"></span></button>
+              <button class="manager-view-button" type="button" data-view="list" aria-label="Показать списком" aria-pressed="false"><span class="view-icon-list" aria-hidden="true"></span></button>
+            </div>
+          </div>
+
+          <div class="file-grid" id="file-grid">
+            <article class="file-card" data-category="service" data-type="presentation" data-search="презентация услуги каталог коммерческое предложение">
+              <div class="file-card__preview"><img src="img/tr.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type">TXT</span><span class="file-card__badge">Услуги</span></div>
+              <h3>Презентация услуг компании</h3>
+              <p>Структура основной презентации: направления, методология, кейсы и форматы работы.</p>
+              <div class="file-card__meta"><span>Обновлено 12.11.2026 · 2 КБ</span><a class="file-download" href="downloads/presentation-services-outline.txt" download>Скачать</a></div>
+            </article>
+            <article class="file-card" data-category="service" data-type="script" data-search="скрипт первый звонок холодный контакт квалификация">
+              <div class="file-card__preview"><img src="img/celiki.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type _blue">TXT</span><span class="file-card__badge">Услуги</span></div>
+              <h3>Скрипт первого звонка</h3>
+              <p>Короткий сценарий первого контакта с вопросами для первичной квалификации.</p>
+              <div class="file-card__meta"><span>Обновлено 10.11.2026 · 2 КБ</span><a class="file-download" href="downloads/script-first-call.txt" download>Скачать</a></div>
+            </article>
+            <article class="file-card" data-category="service" data-type="script" data-search="скрипт возражения дорого цена скидка стоимость">
+              <div class="file-card__preview _contain"><img src="img/money.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type _blue">TXT</span><span class="file-card__badge">Услуги</span></div>
+              <h3>Возражение «Дорого»</h3>
+              <p>Вопросы и формулировки, которые возвращают разговор от цены к ценности решения.</p>
+              <div class="file-card__meta"><span>Обновлено 08.11.2026 · 1 КБ</span><a class="file-download" href="downloads/script-objection-price.txt" download>Скачать</a></div>
+            </article>
+            <article class="file-card" data-category="retail" data-type="presentation" data-search="презентация ритейл розница магазин автоматизация аналитика">
+              <div class="file-card__preview"><img src="img/case.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type">TXT</span><span class="file-card__badge">Ритейл</span></div>
+              <h3>Презентация для ритейла</h3>
+              <p>Отраслевая структура с фокусом на аналитику, повторные продажи и план внедрения.</p>
+              <div class="file-card__meta"><span>Обновлено 05.11.2026 · 1 КБ</span><a class="file-download" href="downloads/presentation-retail-outline.txt" download>Скачать</a></div>
+            </article>
+            <article class="file-card" data-category="construction education medicine" data-type="checklist" data-search="чек лист квалификация клиент бюджет лпр">
+              <div class="file-card__preview"><img src="img/card.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type _green">TXT</span><span class="file-card__badge">Все ниши</span></div>
+              <h3>Чек-лист квалификации клиента</h3>
+              <p>Девять обязательных пунктов, которые нужно заполнить до подготовки предложения.</p>
+              <div class="file-card__meta"><span>Обновлено 03.11.2026 · 1 КБ</span><a class="file-download" href="downloads/qualification-checklist.txt" download>Скачать</a></div>
+            </article>
+            <article class="file-card" data-category="service retail construction education medicine" data-type="script" data-search="follow up фоллоу ап письмо после встречи итоги">
+              <div class="file-card__preview"><img src="img/celiki.png" alt="" loading="lazy"></div>
+              <div class="file-card__top"><span class="file-type _blue">TXT</span><span class="file-card__badge">Все ниши</span></div>
+              <h3>Follow-up после встречи</h3>
+              <p>Шаблон письма с итогами, ответственными и датой следующего шага.</p>
+              <div class="file-card__meta"><span>Обновлено 01.11.2026 · 1 КБ</span><a class="file-download" href="downloads/script-follow-up.txt" download>Скачать</a></div>
+            </article>
+            <div class="manager-empty" id="file-empty" hidden>По вашему запросу ничего не найдено. Попробуйте изменить категорию или формулировку.</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="manager-toast" id="manager-toast" role="status" aria-live="polite"></div>
+  <script src="js/vendors.min.js"></script>
+  <script src="js/app.min.js"></script>
+  <script src="js/manager-files.js"></script>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</body>
+</html>
